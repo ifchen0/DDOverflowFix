@@ -12,8 +12,8 @@
   <DDAF_ConquestBattleStart>{0} 的軍隊正在進攻 {1} 的 {2}，戰鬥很快就會開始</DDAF_ConquestBattleStart>
   <DDAF_BaseSiegeChance>在據點地圖開戰的機率：{0}</DDAF_BaseSiegeChance>
   <DDAF_BaseSiegeChanceDesc>征服戰役改在依爭奪據點生成的地圖上進行：守方以地圖自帶的守軍據守基地（有安裝Custom Base Framework時使用它的基地，Better Settlement Defense的守軍戰術也會生效），攻方使用基本AI。設為0即關閉。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_BaseSiegeChanceDesc>
-  <DDAF_Pirates>海盜空降突襲強勢守方</DDAF_Pirates>
-  <DDAF_PiratesDesc>戰役中守方比攻方越強（例如防守完善的基地），越有可能有一個與雙方都敵對的海盜陣營以空投艙降落在守方陣地。差距＝1－攻方戰力÷守方戰力（以戰鬥人員的戰力計算；在聚落地圖上，守方以守軍戰力×1.8再加每座砲塔70計算，所以兵力相當的野戰很少引來海盜）。差距的兩倍既是觸發機率，也是海盜兵力佔征服威脅點數的比例，最多一半。海盜只為自己而戰，不算任何一方：仍有戰鬥人員站著的一方獲勝，所以海盜打垮守方等於幫攻方取勝。開啟「倖存者回到世界」時，戰役結束時仍站著的海盜會帶走能攜帶的最貴重物品，並分走一部分敗方倒地的人。你在場時會收到威脅信件，標出他們的降落位置。需要有工業時代以上的永久敵對陣營。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_PiratesDesc>
+  <DDAF_Pirates>海盜空降突襲防守嚴密的聚落</DDAF_Pirates>
+  <DDAF_PiratesDesc>戰役在有10座以上砲塔的聚落地圖上進行時（通常是Custom Base Framework的大型據點），有一半機率會有一個與雙方都敵對的海盜陣營以空投艙降落在守方陣地，兵力為征服威脅點數的一半。實測中這類據點在沒有海盜時約6場守住5場，有海盜時約一半；野戰和小型聚落不會引來海盜。海盜只為自己而戰，不算任何一方：仍有戰鬥人員站著的一方獲勝，所以海盜打垮守方等於幫攻方取勝。你在場時會收到威脅信件，標出他們的降落位置。需要有工業時代以上的永久敵對陣營。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_PiratesDesc>
   <DDAF_PiratesLetter>海盜空降</DDAF_PiratesLetter>
   <DDAF_PiratesLetterDesc>{0}以空投艙投下{1}名戰鬥人員，降落在戰場上{2}的陣地附近。他們與交戰雙方及你都敵對。</DDAF_PiratesLetterDesc>
   <DDAF_KeepSurvivors>倖存者回到世界</DDAF_KeepSurvivors>

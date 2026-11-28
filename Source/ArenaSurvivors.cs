@@ -18,10 +18,6 @@ namespace DDOverflowFix
     /// faction holds them (the leader check comes before the kidnapped check), so a held leader would fight again while
     /// still on the captor's list. A fighter that is still on a captor's list (such a leader, or one from an older save)
     /// has evidently escaped and is taken off it first (see Patch_SpawnPawnSet_ReleaseCaptives).
-    /// Pirates (ArenaPirates.cs) still standing at that point plunder before the map goes: they fill their inventories
-    /// with the most valuable items on the map, take a share of the downed losers (standing pirates / (standing pirates +
-    /// standing winners); all downed fighters when both sides fell) and leave as world pawns. The map is temporary, so the
-    /// loot changes nothing else; without this their plunder duty never runs, as DD removes the map right after the end.
     /// </summary>
     public static class ArenaSurvivors
     {
@@ -37,7 +33,6 @@ namespace DDOverflowFix
         private static int outcomeTick = -1;
         private static List<Pawn> losers;
         private static Faction winner;
-        private static readonly Dictionary<Pawn, Faction> pirateCaptives = new Dictionary<Pawn, Faction>();
 
         /// <summary>Drop-in for DD's Thing.Destroy(mode) call on each fighter at the end of a battle.</summary>
         public static void DestroyOrRelease(Thing thing, DestroyMode mode, object arena)
@@ -66,10 +61,7 @@ namespace DDOverflowFix
             thing.Destroy(mode);
         }
 
-        /// <summary>
-        /// Reads the outcome once per battle end (pawns leaving the map during the cleanup loop would change it) and lets
-        /// standing pirates plunder.
-        /// </summary>
+        /// <summary>Reads the outcome once per battle end: pawns leaving the map during the cleanup loop would change it.</summary>
         private static void EnsureOutcome(object arena)
         {
             int tick = Find.TickManager.TicksGame;
@@ -77,7 +69,6 @@ namespace DDOverflowFix
                 return;
             outcomeArena = arena;
             outcomeTick = tick;
-            pirateCaptives.Clear();
             List<Pawn> lhs = Lhs(arena) ?? new List<Pawn>();
             List<Pawn> rhs = Rhs(arena) ?? new List<Pawn>();
             bool attackersDown = !lhs.Any(Standing);
@@ -92,81 +83,14 @@ namespace DDOverflowFix
                 losers = attackersDown ? lhs : rhs;
                 winner = attackersDown ? Arena.DefenderFaction(arena) : Arena.AttackerFaction(arena);
             }
-            Map map = (arena as MapParent)?.Map;
-            if (map != null)
-                PiratesPlunder(arena, map, lhs, rhs, attackersDown ? rhs : lhs);
         }
 
         /// <summary>The faction that takes the pawn prisoner if it fought on the losing side, otherwise null.</summary>
         private static Faction Captor(Pawn pawn)
         {
-            if (pirateCaptives.TryGetValue(pawn, out Faction pirates) && !pirates.defeated)
-                return pirates;
             if (winner == null || winner.defeated || pawn.Faction == winner || losers == null || !losers.Contains(pawn))
                 return null;
             return winner;
-        }
-
-        private static void PiratesPlunder(object arena, Map map, List<Pawn> lhs, List<Pawn> rhs, List<Pawn> winners)
-        {
-            var fighters = new HashSet<Pawn>(lhs.Concat(rhs).Where(p => p != null));
-            Faction attacker = Arena.AttackerFaction(arena), defender = Arena.DefenderFaction(arena);
-            List<Pawn> pirates = map.lordManager.lords
-                .Where(l => l.LordJob is LordJobRaidFactionFirstFlee && l.faction != null && l.faction != attacker && l.faction != defender)
-                .SelectMany(l => l.ownedPawns)
-                .Where(p => Standing(p) && !fighters.Contains(p))
-                .ToList();
-            if (pirates.Count == 0)
-                return;
-
-            // A share of the downed losers, or of everyone downed when nobody won.
-            IEnumerable<Pawn> downed = (winner == null ? lhs.Concat(rhs) : losers)
-                .Where(p => p != null && p.Spawned && !p.Dead && p.Downed && p.RaceProps.Humanlike);
-            int standingWinners = winner == null ? 0 : winners.Count(Standing);
-            float share = pirates.Count / (float)(pirates.Count + standingWinners);
-            foreach (Pawn p in downed)
-            {
-                if (!PawnUtility.IsFactionLeader(p) && Rand.Chance(share))
-                    pirateCaptives[p] = pirates.RandomElement().Faction;
-            }
-
-            List<Thing> loot = map.listerThings.AllThings
-                .Where(t => t.Spawned && t.def.EverHaulable && !(t is Pawn) && !(t is Corpse))
-                .OrderByDescending(t => t.MarketValue * t.stackCount)
-                .ToList();
-            foreach (Pawn pirate in pirates)
-            {
-                if (pirate.inventory != null)
-                    FillInventory(pirate, loot);
-                pirate.ExitMap(false, Rot4.Invalid);
-            }
-        }
-
-        private static void FillInventory(Pawn pawn, List<Thing> loot)
-        {
-            float free = MassUtility.FreeSpace(pawn);
-            foreach (Thing t in loot)
-            {
-                if (free <= 0.01f)
-                    return;
-                if (!t.Spawned)
-                    continue;
-                float mass = t.GetStatValue(StatDefOf.Mass);
-                int count = mass <= 0f ? t.stackCount : System.Math.Min(t.stackCount, (int)(free / mass));
-                if (count <= 0)
-                    continue;
-                Thing taken;
-                if (count >= t.stackCount)
-                {
-                    t.DeSpawn();
-                    taken = t;
-                }
-                else
-                    taken = t.SplitOff(count);
-                if (!pawn.inventory.innerContainer.TryAdd(taken))
-                    taken.Destroy();
-                free -= mass * count;
-            }
         }
 
         /// <summary>Takes a pawn that is out fighting off every captor's list: it has escaped.</summary>
