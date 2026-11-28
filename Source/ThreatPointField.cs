@@ -97,6 +97,7 @@ namespace DDOverflowFix
             Patch_InitArenaMap_Pirates.DrawSetting(listing);
             ArenaSurvivors.DrawSetting(listing);
             Patch_Expansion_TechWeights.DrawSetting(listing);
+            Patch_Expansion_Revival.DrawSetting(listing);
             return value;
         }
     }

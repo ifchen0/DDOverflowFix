@@ -1,5 +1,8 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using RimWorld;
 using RimWorld.Planet;
@@ -111,7 +114,10 @@ namespace DDOverflowFix
             return crowded ? 1 : 2;
         }
 
-        /// <summary>Leaves alone settlements the player is involved with right now.</summary>
+        /// <summary>
+        /// Leaves alone settlements the player is involved with right now: maps, trade requests, player caravans, transport
+        /// pods or shuttles on the way, and offered or ongoing quests that point at it in any way.
+        /// </summary>
         public static bool CanRemove(Settlement s)
         {
             if (!s.Spawned || s.Destroyed || s.HasMap || Current.Game.FindMap(s.Tile) != null)
@@ -123,12 +129,71 @@ namespace DDOverflowFix
                 if (c.IsPlayerControlled && (c.Tile == s.Tile || (c.pather.Moving && c.pather.Destination == s.Tile)))
                     return false;
             }
+            foreach (TravellingTransporters t in Find.WorldObjects.TravellingTransporters)
+            {
+                if (t.IsPlayerControlled && t.destinationTile == s.Tile)
+                    return false;
+            }
             foreach (Quest q in Find.QuestManager.QuestsListForReading)
             {
-                if (q.State == QuestState.Ongoing && q.QuestLookTargets.Any(t => t.WorldObject == s))
+                if (q.State != QuestState.Ongoing && q.State != QuestState.NotYetAccepted)
+                    continue;
+                if (q.QuestLookTargets.Any(t => t.WorldObject == s) || q.QuestSelectTargets.Any(t => t.WorldObject == s))
+                    return false;
+                if (q.PartsListForReading.Any(part => PartRefers(part, s)))
                     return false;
             }
             return true;
+        }
+
+        private static readonly Dictionary<Type, List<FieldInfo>> partFields = new Dictionary<Type, List<FieldInfo>>();
+
+        /// <summary>
+        /// Whether a quest part keeps the settlement, or its tile, in one of its own fields (directly or in a collection).
+        /// A tile number that only happens to match keeps a settlement that could have gone, which is the safe side.
+        /// </summary>
+        private static bool PartRefers(QuestPart part, Settlement s)
+        {
+            if (!partFields.TryGetValue(part.GetType(), out List<FieldInfo> fields))
+            {
+                fields = new List<FieldInfo>();
+                for (Type t = part.GetType(); t != null && t != typeof(object); t = t.BaseType)
+                    fields.AddRange(t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly));
+                partFields[part.GetType()] = fields;
+            }
+            foreach (FieldInfo f in fields)
+            {
+                object value;
+                try { value = f.GetValue(part); }
+                catch { continue; }
+                bool tileName = f.Name.IndexOf("tile", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (Refers(value, s, tileName))
+                    return true;
+                if (value is IEnumerable items && !(value is string))
+                {
+                    foreach (object item in items)
+                        if (Refers(item, s, tileName))
+                            return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool Refers(object value, Settlement s, bool tileName)
+        {
+            switch (value)
+            {
+                case WorldObject wo:
+                    return wo == s;
+                case GlobalTargetInfo target:
+                    return target.WorldObject == s || (!target.HasThing && target.Tile == s.Tile);
+                case PlanetTile tile:
+                    return tile == s.Tile;
+                case int id:
+                    return tileName && id == s.Tile.tileId;
+                default:
+                    return false;
+            }
         }
 
         /// <summary>Destroys the planned settlements; each leaves a ruin that ruin clearing keeps only on roads.</summary>

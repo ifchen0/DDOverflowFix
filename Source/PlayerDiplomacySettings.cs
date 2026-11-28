@@ -49,6 +49,7 @@ namespace DDOverflowFix
             Scribe_Values.Look(ref Patch_InitArenaMap_Pirates.Enabled, "ddafPirates", true);
             Scribe_Values.Look(ref ArenaSurvivors.Enabled, "ddafKeepSurvivors", true);
             Scribe_Values.Look(ref Patch_Expansion_TechWeights.Enabled, "ddafTechWeightedExpansion", true);
+            Scribe_Values.Look(ref Patch_Expansion_Revival.Chance, "ddafRevivalChance", Patch_Expansion_Revival.DefaultChance);
         }
     }
 
@@ -56,7 +57,7 @@ namespace DDOverflowFix
     public static class Patch_NPCDiploSettings_PlayerDiplomacyOption
     {
         // Player diplomacy rows, the per-year frequency rows (Frequency.cs), the settlement map chance (BaseSiege.cs), the pirates checkbox (ArenaPirates.cs),
-        // the survivors checkbox (ArenaSurvivors.cs) and the tech-weighted expansion checkbox (ExpansionWeights.cs).
+        // the survivors checkbox (ArenaSurvivors.cs) and the tech-weighted expansion checkbox (ExpansionWeights.cs) and the revival chance slider (FactionRevival.cs).
         // Plus room for warning notes that wrap a label onto a second line and the settlement cleanup button (SettingsWarnings.cs).
         private const float ExtraHeight = 600f;
 

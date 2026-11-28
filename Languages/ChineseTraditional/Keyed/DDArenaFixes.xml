@@ -13,11 +13,17 @@
   <DDAF_BaseSiegeChance>在據點地圖開戰的機率：{0}</DDAF_BaseSiegeChance>
   <DDAF_BaseSiegeChanceDesc>征服戰役改在依爭奪據點生成的地圖上進行：守方以地圖自帶的守軍據守基地（有安裝Custom Base Framework時使用它的基地，Better Settlement Defense的守軍戰術也會生效），攻方使用基本AI。設為0即關閉。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_BaseSiegeChanceDesc>
   <DDAF_Pirates>海盜空降突襲強勢守方</DDAF_Pirates>
-  <DDAF_PiratesDesc>戰役中守方比攻方越強（例如防守完善的基地），越有可能有一個與雙方都敵對的海盜陣營以空投艙降落在守方陣地。差距＝1－攻方戰力÷守方戰力（以戰鬥人員的戰力計算，守方為攻方1.5倍時33%，2倍時50%，5倍時80%），既是觸發機率，也是海盜兵力佔征服威脅點數的比例，最多一半。海盜只為自己而戰，不影響戰役勝負。需要有工業時代以上的永久敵對陣營。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_PiratesDesc>
+  <DDAF_PiratesDesc>戰役中守方比攻方越強（例如防守完善的基地），越有可能有一個與雙方都敵對的海盜陣營以空投艙降落在守方陣地。差距＝1－攻方戰力÷守方戰力（以戰鬥人員的戰力計算；在聚落地圖上，守方以守軍戰力×1.8再加每座砲塔70計算，所以兵力相當的野戰很少引來海盜）。差距的兩倍既是觸發機率，也是海盜兵力佔征服威脅點數的比例，最多一半。海盜只為自己而戰，不算任何一方：仍有戰鬥人員站著的一方獲勝，所以海盜打垮守方等於幫攻方取勝。開啟「倖存者回到世界」時，戰役結束時仍站著的海盜會帶走能攜帶的最貴重物品，並分走一部分敗方倒地的人。你在場時會收到威脅信件，標出他們的降落位置。需要有工業時代以上的永久敵對陣營。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_PiratesDesc>
+  <DDAF_PiratesLetter>海盜空降</DDAF_PiratesLetter>
+  <DDAF_PiratesLetterDesc>{0}以空投艙投下{1}名戰鬥人員，降落在戰場上{2}的陣地附近。他們與交戰雙方及你都敵對。</DDAF_PiratesLetterDesc>
   <DDAF_KeepSurvivors>倖存者回到世界</DDAF_KeepSurvivors>
-  <DDAF_KeepSurvivorsDesc>沒有殖民者參與的戰役結束時，存活的戰鬥人員會像離開地圖的襲擊者一樣成為世界人物，而不是被刪除，之後可能再出現在襲擊、商隊或其他戰役中。戰敗方倒地的人則會被勝方俘虜，日後可能加入勝方（愚忠的俘虜不會加入）；俘虜也會不時逃脫（平均60天），兩陣營停戰或俘虜方被消滅時則會獲釋。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_KeepSurvivorsDesc>
+  <DDAF_KeepSurvivorsDesc>沒有殖民者參與的戰役結束時，存活的戰鬥人員會像離開地圖的襲擊者一樣成為世界人物，而不是被刪除，之後可能再出現在襲擊、商隊或其他戰役中。戰敗方倒地的人則會被勝方俘虜，日後可能加入勝方（愚忠的俘虜不會加入），陣營首領則不會被俘虜；俘虜也會不時逃脫（平均60天），兩陣營停戰或俘虜方被消滅時則會獲釋。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_KeepSurvivorsDesc>
   <DDAF_TechWeightedExpansion>低科技陣營較常擴張</DDAF_TechWeightedExpansion>
   <DDAF_TechWeightedExpansionDesc>建立新據點時，決定歸屬的附近據點會依其陣營的科技等級加權抽選：部落1.5、中世紀1.3、工業1、太空0.8、超科技0.6，讓軍力較弱的陣營在其他地方補回版圖。關閉時每個附近據點的機率相同，與Dynamic Diplomacy原本一樣。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_TechWeightedExpansionDesc>
+  <DDAF_RevivalChance>擴張讓被消滅的陣營復活：{0}</DDAF_RevivalChance>
+  <DDAF_RevivalChanceDesc>擴張時，新聚落改由一個被消滅的陣營建立、而不是附近陣營的機率，讓被打敗的陣營有機會回來。只有同類中的原始陣營能復活，叛亂分裂出的複製陣營不會（仍會被移除）。沒有領袖的陣營會產生新領袖。設為0時關閉，被消滅的陣營維持消滅，與Dynamic Diplomacy原本一樣。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_RevivalChanceDesc>
+  <DDAF_FactionReturns>陣營復活</DDAF_FactionReturns>
+  <DDAF_FactionReturnsDesc>曾被消滅的{0}重整旗鼓，建立了聚落{1}。</DDAF_FactionReturnsDesc>
   <DDAF_RazeChanceLow>（過低，滑鼠停留查看說明）</DDAF_RazeChanceLow>
   <DDAF_RazeChanceLowDesc>被占領的據點遭直接摧毀，是據點從世界上消失的唯一途徑。機率低於{0}%時，世界很快就會達到擴張上限而停止擴張，低科技陣營較常擴張與重建廢墟也會跟著失去作用，可供清除的廢墟也會很少。此警告由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_RazeChanceLowDesc>
   <DDAF_SettingNoEffect>（目前無作用，滑鼠停留查看說明）</DDAF_SettingNoEffect>
@@ -28,7 +34,7 @@
   <DDAF_ExpansionLimitReached>（已達上限，目前世界：{0}，滑鼠停留查看說明）</DDAF_ExpansionLimitReached>
   <DDAF_ExpansionLimitReachedDesc>世界上已有{0}個聚落，超過此上限，所以擴張已經停止，低科技陣營較常擴張與重建廢墟也會跟著失去作用。請提高上限，或靠據點遭直接摧毀來降低數量。此警告由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_ExpansionLimitReachedDesc>
   <DDAF_SettlementCleanup>清理聚落至{0}個</DDAF_SettlementCleanup>
-  <DDAF_SettlementCleanupDesc>一次性清理到擴張上限的80%（{0}個聚落），讓擴張可以重新進行。各NPC陣營依自己的聚落數按比例移除，每個陣營至少保留{1}個。不在道路上的聚落最先移除，道路末端的最後。被移除的聚落會留下廢墟，和清除廢墟一樣只保留道路上的。與你有關的聚落（有地圖、你的商隊、任務、交易請求）不會被移除。此功能由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_SettlementCleanupDesc>
+  <DDAF_SettlementCleanupDesc>一次性清理到擴張上限的80%（{0}個聚落），讓擴張可以重新進行。各NPC陣營依自己的聚落數按比例移除，每個陣營至少保留{1}個。不在道路上的聚落最先移除，道路末端的最後。被移除的聚落會留下廢墟，和清除廢墟一樣只保留道路上的。與你有關的聚落（有地圖、你的商隊、運輸艙或穿梭機、待接受或進行中的任務、交易請求）不會被移除。此功能由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_SettlementCleanupDesc>
   <DDAF_SettlementCleanupConfirm>要將聚落從{0}個移除到{1}個（目標{2}個）嗎？每個NPC陣營至少保留{3}個。此操作無法復原。</DDAF_SettlementCleanupConfirm>
   <DDAF_SettlementCleanupNothing>沒有可移除的聚落：每個陣營都只剩{0}個，或其餘聚落正與你有關。</DDAF_SettlementCleanupNothing>
   <DDAF_SettlementCleanupDone>已移除{0}個聚落，道路上留下{1}個廢墟。</DDAF_SettlementCleanupDone>

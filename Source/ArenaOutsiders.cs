@@ -14,7 +14,9 @@ namespace DDOverflowFix
     /// each side (and each ally group) spawned through Dynamic Diplomacy's SpawnPawnSet may bring one healthy member
     /// vanilla never redresses (other race or xenotype, creepjoiner) or a former colonist, picked and rolled by
     /// Vanilla Tune-Up. They are added to the side's fighter list before the lords are made, so Dynamic Diplomacy's
-    /// outcome, survivors and cleanup include them. Without Vanilla Tune-Up nothing is patched.
+    /// outcome, survivors and cleanup include them. Only while "Survivors return to the world" is on: otherwise Dynamic
+    /// Diplomacy destroys every fighter when the battle ends, and a former colonist would be lost for good.
+    /// Without Vanilla Tune-Up nothing is patched.
     /// </summary>
     [HarmonyPatch]
     public static class Patch_SpawnPawnSet_Outsiders
@@ -33,7 +35,7 @@ namespace DDOverflowFix
         {
             try
             {
-                if (map == null || faction == null || __result == null)
+                if (!ArenaSurvivors.Enabled || map == null || faction == null || __result == null)
                     return;
                 var pawn = (Pawn)TryPickFighter.Invoke(null, new object[] { faction });
                 if (pawn == null)
