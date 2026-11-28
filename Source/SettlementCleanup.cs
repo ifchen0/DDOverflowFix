@@ -196,10 +196,14 @@ namespace DDOverflowFix
             }
         }
 
-        /// <summary>Destroys the planned settlements; each leaves a ruin that ruin clearing keeps only on roads.</summary>
+        /// <summary>
+        /// Destroys the planned settlements; each leaves a ruin. Then every ruin is judged in one priority-ordered pass
+        /// (RuinClearing.ClearPass), older ones included, so off-road ruins already there are cleared as well.
+        /// </summary>
         public static (int removed, int ruins) Execute(Plan plan)
         {
-            int removed = 0, ruins = 0;
+            int removed = 0;
+            var made = new List<DestroyedSettlement>();
             foreach (Settlement s in plan.Remove.Values.SelectMany(l => l))
             {
                 if (!CanRemove(s))
@@ -212,11 +216,10 @@ namespace DDOverflowFix
                 ruin.Tile = tile;
                 ruin.SetFaction(faction);
                 Find.WorldObjects.Add(ruin);
-                if (RuinClearing.Keep(ruin))
-                    ruins++;
-                else
-                    ruin.Destroy();
+                made.Add(ruin);
             }
+            HashSet<DestroyedSettlement> kept = RuinClearing.ClearPass();
+            int ruins = made.Count(kept.Contains);
             Log.Message($"[DD Fixes & Tweaks] Settlement cleanup: {plan.Before} -> {plan.Before - removed} settlements, {ruins} ruins left on roads.");
             return (removed, ruins);
         }

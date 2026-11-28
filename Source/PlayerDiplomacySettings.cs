@@ -56,10 +56,27 @@ namespace DDOverflowFix
     [HarmonyPatch(typeof(NPCDiploSettings), nameof(NPCDiploSettings.DoSettingsWindowContents))]
     public static class Patch_NPCDiploSettings_PlayerDiplomacyOption
     {
-        // Player diplomacy rows, the per-year frequency rows (Frequency.cs), the settlement map chance (BaseSiege.cs), the pirates checkbox (ArenaPirates.cs),
-        // the survivors checkbox (ArenaSurvivors.cs) and the tech-weighted expansion checkbox (ExpansionWeights.cs) and the revival chance slider (FactionRevival.cs).
-        // Plus room for warning notes that wrap a label onto a second line and the settlement cleanup button (SettingsWarnings.cs).
-        private const float ExtraHeight = 600f;
+        // Dynamic Diplomacy sizes its scroll view as inRect.height + 500, which this mod's extra rows (player diplomacy,
+        // per-year frequencies, settlement map chance, pirates, survivors, tech-weighted expansion, revival chance, warning
+        // notes that wrap, the settlement cleanup button) outgrow. The content height is measured when the listing ends
+        // and used for the next frame instead; the first frame uses a generous guess.
+        private const float FirstFrameExtra = 1100f;
+        private const float BottomMargin = 12f;
+        public static float ScrollExtra = FirstFrameExtra;
+        private static float viewHeight;
+
+        private static readonly FieldInfo ScrollExtraField = AccessTools.Field(typeof(Patch_NPCDiploSettings_PlayerDiplomacyOption), nameof(ScrollExtra));
+        private static readonly MethodInfo ListingEnd = AccessTools.Method(typeof(Listing), nameof(Listing.End));
+        private static readonly MethodInfo MeasureEnd = AccessTools.Method(typeof(Patch_NPCDiploSettings_PlayerDiplomacyOption), nameof(EndAndMeasure));
+
+        public static void Prefix(Rect inRect) => viewHeight = inRect.height;
+
+        /// <summary>Drop-in for the listing's End call: ends it and keeps the content height for the next frame.</summary>
+        public static void EndAndMeasure(Listing listing)
+        {
+            listing.End();
+            ScrollExtra = Mathf.Max(0f, listing.CurHeight + BottomMargin - viewHeight);
+        }
 
         private static readonly FieldInfo IdeoBloc = AccessTools.Field(typeof(NPCDiploModSettings), nameof(NPCDiploModSettings.repAllowIdeoBloc));
         private static readonly MethodInfo Drawer = AccessTools.Method(typeof(Patch_NPCDiploSettings_PlayerDiplomacyOption), nameof(CheckboxThenOption));
@@ -67,14 +84,21 @@ namespace DDOverflowFix
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var codes = new List<CodeInstruction>(instructions);
-            bool heightDone = false, optionDone = false, afterIdeoBloc = false;
+            bool heightDone = false, endDone = false, optionDone = false, afterIdeoBloc = false;
             foreach (CodeInstruction ins in codes)
             {
-                // The scroll view is a fixed inRect.height + 500; make room for the extra rows.
+                // The scroll view is a fixed inRect.height + 500; use the measured content height instead.
                 if (!heightDone && ins.LoadsConstant(500f))
                 {
-                    ins.operand = 500f + ExtraHeight;
+                    ins.opcode = OpCodes.Ldsfld;
+                    ins.operand = ScrollExtraField;
                     heightDone = true;
+                }
+                else if (!endDone && ins.Calls(ListingEnd))
+                {
+                    ins.opcode = OpCodes.Call;
+                    ins.operand = MeasureEnd;
+                    endDone = true;
                 }
                 else if (!optionDone && ins.LoadsField(IdeoBloc, byAddress: true))
                     afterIdeoBloc = true;
@@ -88,6 +112,8 @@ namespace DDOverflowFix
             }
             if (!optionDone)
                 Log.Warning("[DD Fixes & Tweaks] Ideo bloc checkbox not found in Dynamic Diplomacy settings; the player diplomacy option is not shown.");
+            if (!heightDone || !endDone)
+                Log.Warning($"[DD Fixes & Tweaks] Dynamic Diplomacy settings scroll height not adjusted (height {heightDone}, end {endDone}); the bottom rows may be cut off.");
             return codes;
         }
 

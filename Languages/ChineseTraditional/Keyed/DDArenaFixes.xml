@@ -17,7 +17,7 @@
   <DDAF_PiratesLetter>海盜空降</DDAF_PiratesLetter>
   <DDAF_PiratesLetterDesc>{0}以空投艙投下{1}名戰鬥人員，降落在戰場上{2}的陣地附近。他們與交戰雙方及你都敵對。</DDAF_PiratesLetterDesc>
   <DDAF_KeepSurvivors>倖存者回到世界</DDAF_KeepSurvivors>
-  <DDAF_KeepSurvivorsDesc>沒有殖民者參與的戰役結束時，存活的戰鬥人員會像離開地圖的襲擊者一樣成為世界人物，而不是被刪除，之後可能再出現在襲擊、商隊或其他戰役中。戰敗方倒地的人則會被勝方俘虜，日後可能加入勝方（愚忠的俘虜不會加入），陣營首領則不會被俘虜；俘虜也會不時逃脫（平均60天），兩陣營停戰或俘虜方被消滅時則會獲釋。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_KeepSurvivorsDesc>
+  <DDAF_KeepSurvivorsDesc>沒有殖民者參與的戰役結束時，存活的戰鬥人員會像離開地圖的襲擊者一樣成為世界人物，而不是被刪除，之後可能再出現在襲擊、商隊或其他戰役中。戰敗方倒地的人則會被勝方俘虜，日後可能加入勝方（愚忠的俘虜不會加入），陣營首領則不會被俘虜；俘虜也會不時逃脫（平均60天），兩陣營停戰或俘虜方被消滅時則會獲釋。這些獲釋規則適用於所有被NPC陣營關押的非玩家人物，例如被襲擊者帶走的訪客；你被綁走的殖民者仍照原版規則。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_KeepSurvivorsDesc>
   <DDAF_TechWeightedExpansion>低科技陣營較常擴張</DDAF_TechWeightedExpansion>
   <DDAF_TechWeightedExpansionDesc>建立新據點時，決定歸屬的附近據點會依其陣營的科技等級加權抽選：部落1.5、中世紀1.3、工業1、太空0.8、超科技0.6，讓軍力較弱的陣營在其他地方補回版圖。關閉時每個附近據點的機率相同，與Dynamic Diplomacy原本一樣。此設定由Dynamic Diplomacy Fixes &amp; Tweaks加入。</DDAF_TechWeightedExpansionDesc>
   <DDAF_RevivalChance>擴張讓被消滅的陣營復活：{0}</DDAF_RevivalChance>

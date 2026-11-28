@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld.Planet;
 using Verse;
 
@@ -38,6 +39,33 @@ namespace DDOverflowFix
             }
             return true;
         }
+
+        /// <summary>
+        /// Judges every ruin without a map in one go, like Dynamic Diplomacy's clear step but in priority order: off-road
+        /// ruins first (always cleared), then road ends, junctions and mid-road ruins, so a ruin is never kept because a
+        /// neighbour judged later goes, or cleared because of one that goes afterwards. Returns the ruins kept.
+        /// </summary>
+        public static HashSet<DestroyedSettlement> ClearPass()
+        {
+            List<DestroyedSettlement> ruins = Find.WorldObjects.DestroyedSettlements.Where(d => d.Spawned && d.Map == null).ToList();
+            foreach (DestroyedSettlement ruin in ruins.Where(r => RoadLinks(r.Tile) == 0).ToList())
+            {
+                ruin.Destroy();
+                ruins.Remove(ruin);
+            }
+            var kept = new HashSet<DestroyedSettlement>();
+            foreach (DestroyedSettlement ruin in ruins.OrderBy(r => Priority(RoadLinks(r.Tile))))
+            {
+                if (Keep(ruin))
+                    kept.Add(ruin);
+                else
+                    ruin.Destroy();
+            }
+            return kept;
+        }
+
+        // Road end 0, junction 1, mid-road 2.
+        private static int Priority(int roads) => roads == 1 ? 0 : roads > 2 ? 1 : 2;
 
         public static int RoadLinks(PlanetTile tile) =>
             tile.Valid && Find.WorldGrid[tile] is SurfaceTile surface ? surface.potentialRoads?.Count ?? 0 : 0;

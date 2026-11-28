@@ -6,9 +6,10 @@ using Verse;
 namespace DDOverflowFix
 {
     /// <summary>
-    /// Battle survivors taken by the winner (ArenaSurvivors) sit in vanilla's kidnapped pawn tracker, whose only way out
-    /// is joining the captor (mean 30 days). For NPC pawns held by an NPC faction this adds the other ways out a player's
-    /// prisoners have: they are released when the two factions are no longer hostile or the captor is defeated, they
+    /// Vanilla's kidnapped pawn tracker has only one way out, joining the captor (mean 30 days). This adds the other ways
+    /// out a player's prisoners have, for every NPC pawn held by an NPC faction: battle survivors taken by the winner
+    /// (ArenaSurvivors), but also visitors or traders carried off a map by raiders and other NPC kidnappings. On purpose:
+    /// the rules make as much sense for them, and telling battle captives apart would need extra save data: they are released when the two factions are no longer hostile or the captor is defeated, they
     /// escape now and then (mean 60 days, rolled alongside recruitment), and unwaveringly loyal ones are never recruited.
     /// Pawns whose own faction is gone, and the player's kidnapped colonists, are left to vanilla.
     /// </summary>
