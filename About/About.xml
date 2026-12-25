@@ -4,6 +4,7 @@
   <author>ifchen0</author>
   <packageId>ifchen0.ddoverflowfix</packageId>
   <supportedVersions><li>1.6</li><li>1.7</li></supportedVersions>
+  <url>https://github.com/ifchen0/DDOverflowFix</url>
   <description>Unofficial fixes and tweaks for Dynamic Diplomacy - Continued. The Workshop page's images show how a conquest battle plays out, what happens to captives, how dominant factions are opposed, and how expansion and ruins work.
 
 Battles:
